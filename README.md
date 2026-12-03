@@ -1,63 +1,73 @@
-# Web Components Project
+# MOVA — Site responsivo
 
-**Disciplina:** Ferramentas Web e UX  
-**Curso:** Engenharia de Software (1ª Fase)  
-**Instituição:** Católica de Santa Catarina  
-**Professor:** Prof. Dr. Claudinei Dias (Ney)  
-**Currículo Lattes CNPq:** [http://lattes.cnpq.br/7718486747668443](http://lattes.cnpq.br/7718486747668443)
+Site institucional do **MOVA**, app de mobilidade e rotina universitária (mapa de salas, caronas, grupos de estudo e chat). Projeto da disciplina **Ferramentas Web e UX** (N3) — Prof. Claudinei Dias (Ney).
 
----
+O layout foi construído a partir do projeto no Figma (página *02 — Website MOVA*) e implementado com **HTML, CSS e JavaScript puros**, sem frameworks nem bibliotecas.
 
-## Sobre o Projeto
+- Figma: https://www.figma.com/design/DZGvYShVEDRFvBLrBPK0Of/MOVA-—-Wireframe-Mobile?node-id=130-223
+- Site publicado (GitHub Pages): _preencher após publicar_
+- Equipe: _preencher nomes dos integrantes_
 
-Este projeto é uma estudo sobre o desenvolvimento **Front end** utilizando **Web Components Nativos (Vanilla JS)**. O objetivo é compreender a arquitetura de aplicações web sem a necessidade de frameworks externos (como React, Angular ou Vue). Ao longo do projeto, explora-se o encapsulamento de estilos com Shadow DOM, a injeção de dependências via Slots, ciclo de vida de componentes nativos e integração com APIs.
+## Páginas
 
-## Estrutura de Diretórios
+| Arquivo | Conteúdo |
+|---|---|
+| `index.html` | Início: hero, "um dia com o MOVA", módulos, depoimentos, universidades, download |
+| `funcionalidades.html` | Mapa e Salas, Caronas, Estudos e Chats |
+| `universidades.html` | Proposta para instituições, painel de gestão, etapas e formulário de contato |
+| `seguranca.html` | Camadas de proteção e perguntas frequentes (FAQ) |
+| `baixar.html` | Lojas, QR code, passo a passo e requisitos |
 
-O repositório foi organizado para seguir uma estrutura escalável com separação clara de responsabilidades entre as camadas de um sistema **Full stack**, mas aqui será visto apenas o desenvolvimento **Front end**:
+## Estrutura
 
-\`\`\`text
-web-components-project/
-│
-├── frontend/             # Interface com o Usuário (Client-side)
-│   ├── public/           # Arquivos estáticos globais (Ex: index.html base)
-│   └── src/              # Código fonte dos Web Components
-│       ├── api/          # Integração e chamadas HTTP (fetch) para o backend
-│       ├── components/   # Componentes de UI isolados (Dumb components: Card, Header, etc.)
-│       ├── pages/        # Componentes que representam "Telas" inteiras (Smart components)
-│       ├── styles/       # Variáveis de CSS e estilos globais
-│       └── index.js      # Ponto de entrada (Entry point) que registra todos os componentes
-│
-├── backend/              # Servidor API RESTful (Server-side)
-│   ├── src/
-│   │   ├── controllers/  # Lógica de negócio das requisições
-│   │   ├── routes/       # Definição e mapeamento dos endpoints da API
-│   │   └── server.js     # Inicialização do servidor em Node.js usando Express
-│   └── package.json      # Dependências e scripts do servidor Node
-│
-├── database/             # Persistência de Dados
-│   └── schema.sql        # Estrutura do banco de dados relacional (SQL)
-│
-└── learning/             # Manuais e Documentações Didáticas
-    ├── manual.md         # Guia aprofundado sobre a arquitetura para estudantes
-    └── manual-github.md  # Tutorial do fluxo de versão (GitHub Flow) e deploy (GitHub Pages)
-\`\`\`
+```
+mova-site/
+├── index.html, funcionalidades.html, universidades.html, seguranca.html, baixar.html
+├── css/
+│   ├── tokens.css          # variáveis: cores, fontes, espaçamentos, raios
+│   ├── base.css            # reset, container, seções, acessibilidade
+│   ├── components.css      # botões, cabeçalho, rodapé, FAQ, modal, celulares
+│   └── home.css, funcionalidades.css, universidades.css, seguranca.css, baixar.css
+├── js/
+│   ├── menu.js             # menu hambúrguer (mobile)
+│   ├── reveal.js           # animação de entrada ao rolar (IntersectionObserver)
+│   ├── faq.js              # acordeão do FAQ
+│   └── form.js             # validação do formulário e modal de confirmação
+└── assets/
+    ├── fonts/              # Outfit e Inter (woff2, hospedadas no projeto)
+    ├── icons/              # ícones SVG
+    └── img/                # logo, telas do app, QR code, ilustrações
+```
 
-## Guias e Manuais de Estudo
+## Boas práticas de UI/UX aplicadas
 
-No diretório `/learning`, estão os seguintes materiais complementares:
-- [Manual da Arquitetura do Projeto](./learning/manual.md): Explicação dos conceitos de cada pasta e as fundações de como os arquivos `html`, `css` e `js` base se conectam.
-- [Manual do GitHub Flow e Deploy](./learning/manual-github.md): Passo a passo detalhado de como gerenciar branches, realizar Pull Requests e colocar o frontend online via GitHub Pages.
+- **Design tokens** em CSS (`css/tokens.css`): paleta, tipografia e espaçamentos centralizados.
+- **Tipografia fluida** com `clamp()` e **grid/flexbox** — sem larguras fixas que quebrem no mobile.
+- **Responsivo** para mobile, tablet e desktop (breakpoints principais: 1280, 1100, 900, 720 px). Menu vira hambúrguer em ≤ 960 px.
+- **Componentes reutilizados**: botões, cartões, ícones, cabeçalho, rodapé, acordeão e modal.
+- **Acessibilidade**: link "pular para o conteúdo", `aria-current`, `aria-expanded`, foco visível, navegação por teclado no FAQ e no modal (ESC e foco preso), textos alternativos e respeito a `prefers-reduced-motion`.
+- **Feedback ao usuário**: estados de hover/foco, mensagens de erro por campo e confirmação de envio.
 
-## Como Iniciar Localmente
+## Como rodar localmente
 
-### 2. Rodando o Frontend
-Como os Web Components utilizam ECMAScript Modules nativos (`<script type="module">`), você **precisa de um servidor local** para evitar bloqueios de segurança (CORS) do próprio navegador ao ler arquivos de sua máquina.
+Não há dependências nem etapa de build. Basta abrir `index.html` no navegador, ou servir a pasta:
 
-1. Instale a extensão **Live Server** no seu Visual Studio Code.
-2. Navegue até o arquivo \`frontend/public/index.html\`.
-3. Clique no botão **"Go Live"** no canto inferior direito do VSCode.
-4. O navegador abrirá a aplicação rodando localmente.
+```bash
+python3 -m http.server 8000
+# acesse http://localhost:8000
+```
 
----
-*Projeto educacional desenvolvido para a disciplina de Ferramentas Web e UX.*
+## Como publicar no GitHub Pages
+
+1. Crie um repositório público no GitHub e envie o conteúdo desta pasta (os arquivos devem ficar na raiz do repositório).
+2. Em **Settings → Pages**, escolha *Deploy from a branch*, branch `main`, pasta `/ (root)`.
+3. Após alguns minutos o site estará em `https://<usuario>.github.io/<repositorio>/`.
+
+Todos os caminhos são relativos, então funciona em subpasta do GitHub Pages sem ajustes.
+
+## Observações
+
+- O **formulário** de `universidades.html` valida os campos, mas o envio é **simulado** (não há back-end); ao enviar, é exibido o modal de confirmação.
+- As respostas do **FAQ** em `seguranca.html` são textos de exemplo, pois o Figma traz apenas as perguntas — ajuste conforme a equipe preferir.
+- O botão "Entrar" leva para `baixar.html`, pois o login acontece no app.
+- Escopo desta entrega: apenas o site (o app mobile não faz parte).
