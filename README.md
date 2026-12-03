@@ -5,8 +5,8 @@ Site institucional do **MOVA**, app de mobilidade e rotina universitária (mapa 
 O layout foi construído a partir do projeto no Figma (página *02 — Website MOVA*) e implementado com **HTML, CSS e JavaScript puros**, sem frameworks nem bibliotecas.
 
 - Figma: https://www.figma.com/design/DZGvYShVEDRFvBLrBPK0Of/MOVA-—-Wireframe-Mobile?node-id=130-223
-- Site publicado (GitHub Pages): _preencher após publicar_
-- Equipe: _preencher nomes dos integrantes_
+- Site publicado (GitHub Pages):(https://carlusbranding.github.io/mova-page/)
+- Equipe: Carlos Junio dos Santos, Samuel Reginaldo, Vitor, Thiago
 
 ## Páginas
 
