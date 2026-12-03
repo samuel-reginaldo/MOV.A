@@ -1,0 +1,86 @@
+/* ==========================================================================
+   MOVA — Página Funcionalidades (W02)
+   ========================================================================== */
+
+/* ---------- Hero ---------- */
+.fhero { background: var(--navy-900); color: var(--white); padding-block: clamp(3rem, 1rem + 6vw, 6.875rem) clamp(3rem, 2rem + 3vw, 4.5rem); }
+.fhero .container { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+.fhero h1 { font-size: var(--fs-xl); line-height: 0.95; letter-spacing: -0.03em; }
+.fhero h1 span { display: block; color: var(--gray-400); }
+.fhero .lead { max-width: 620px; color: var(--gray-200); }
+
+.pills { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 24px; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border-radius: var(--r-pill);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transition: transform 0.2s var(--ease), filter 0.2s;
+}
+.pill img { width: 18px; height: 18px; }
+.pill img:last-child { width: 16px; height: 16px; transition: transform 0.2s var(--ease); }
+.pill:hover { transform: translateY(-2px); filter: brightness(0.96); }
+.pill:hover img:last-child { transform: translateY(2px); }
+.pill--purple { background: var(--purple-600); color: var(--white); }
+.pill--yellow { background: var(--yellow-400); color: var(--navy-900); }
+.pill--white { background: var(--white); color: var(--navy-900); }
+
+/* ---------- Seções de funcionalidade ---------- */
+.feature { padding-block: var(--section-y) calc(var(--section-y) * 0.86); background: var(--white); }
+.feature--gray { background: var(--gray-100); }
+.feature--dark { background: var(--navy-900); color: var(--white); }
+.feature .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); align-items: center; gap: 80px; }
+.feature--reverse .container { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); }
+.feature--reverse .feature__text { order: 2; }
+.feature__text { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.feature__label { display: flex; align-items: center; gap: 16px; }
+.feature__num { font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 2rem + 2.5vw, 4.5rem); line-height: 1; letter-spacing: -0.02em; color: var(--navy-900); }
+.feature__num--purple { color: var(--purple-600); }
+.feature--dark .feature__num { color: var(--yellow-400); }
+.feature__rule { width: 48px; height: 3px; background: var(--gray-200); flex: none; }
+.feature--dark .feature__rule { background: var(--gray-400); }
+.feature__tag { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.14em; color: var(--gray-400); }
+.feature--dark .feature__tag { color: var(--gray-200); }
+.feature h2 { font-size: var(--fs-md); line-height: 1.02; letter-spacing: -0.015em; }
+.feature__desc { font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); line-height: 1.6; color: var(--gray-400); }
+.feature--dark .feature__desc { color: var(--gray-200); }
+
+.rows { width: 100%; padding-top: 8px; }
+.rows li { display: flex; align-items: center; gap: 16px; padding-block: 16px; border-bottom: 1px solid var(--gray-200); font-size: 1.0625rem; font-weight: 600; line-height: 1.3; }
+.rows li:last-child { border-bottom: 0; }
+.feature--dark .rows li { border-color: rgba(255, 255, 255, 0.1); }
+.rows .tile--yellow img { width: 20px; height: 20px; }
+
+/* Posições dos celulares (quadro 560 × 640) */
+.phones--a .phone:nth-of-type(1) { --w: 47.1cqw; --rot: 4deg; left: 0.1%; top: 7.6%; }
+.phones--a .phone:nth-of-type(2) { --w: 42.5cqw; --rot: -5deg; left: 57.3%; top: 17%; }
+.phones--b .phone:nth-of-type(1) { --w: 47.1cqw; --rot: -4deg; left: 10.5%; top: 4.7%; }
+.phones--b .phone:nth-of-type(2) { --w: 42.5cqw; --rot: 3deg; left: 49.4%; top: 19.7%; }
+
+/* ---------- Faixa final ---------- */
+.fcta { background: var(--yellow-400); padding-block: clamp(3rem, 2rem + 3vw, 5rem); }
+.fcta .container { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.fcta h2 { font-size: clamp(2.25rem, 1.2rem + 3.6vw, 3.5rem); line-height: 1; letter-spacing: -0.02em; }
+
+/* ==========================================================================
+   Responsivo
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .feature .container, .feature--reverse .container { grid-template-columns: 1fr; gap: 56px; }
+  .feature--reverse .feature__text { order: 0; }
+  .feature__text { max-width: 720px; }
+  .phones { max-width: 520px; }
+}
+
+@media (max-width: 720px) {
+  .pills { gap: 10px; padding-top: 12px; }
+  .pill { padding: 13px 18px; font-size: 0.875rem; }
+  .rows li { font-size: 1rem; gap: 14px; }
+  .fcta .container { flex-direction: column; align-items: flex-start; }
+  .fcta .btn { width: 100%; }
+}

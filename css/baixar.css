@@ -1,0 +1,73 @@
+/* ==========================================================================
+   MOVA — Página Baixar o app (W05)
+   ========================================================================== */
+
+/* ---------- Hero amarelo ---------- */
+.bhero { position: relative; overflow: hidden; background: var(--yellow-400); }
+.bhero__mark {
+  position: absolute;
+  left: -1.4vw;
+  bottom: -0.12em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(7.5rem, 29vw, 26.25rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--navy-900);
+  opacity: 0.06;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+.bhero .container { position: relative; display: grid; grid-template-columns: minmax(0, 660px) minmax(0, 1fr); align-items: start; gap: 24px; padding-top: clamp(3rem, 1rem + 6vw, 6.875rem); min-height: 860px; }
+.bhero__text { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; padding-bottom: 80px; }
+.bhero h1 { font-size: clamp(2.75rem, 6.67vw, 6rem); line-height: 0.92; letter-spacing: -0.03em; white-space: nowrap; }
+.bhero__lead { max-width: 520px; font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); font-weight: 500; line-height: 1.55; }
+.bhero .store-btns { gap: 14px; }
+.qr { display: flex; align-items: center; gap: 14px; padding: 14px; background: var(--white); border-radius: 20px; }
+.qr img { width: 96px; height: 96px; }
+.qr strong { display: block; font-size: 0.9375rem; }
+.qr span { font-size: 0.8125rem; color: var(--gray-400); }
+.bhero__phones { position: relative; container-type: inline-size; width: calc(100% + var(--gutter)); max-width: 640px; aspect-ratio: 640 / 800; margin-top: -50px; }
+.bhero__phones .phone { position: absolute; --w: 46.4cqw; }
+.bhero__phones .phone--1 { --rot: 6deg; left: -2%; top: 11.7%; }
+.bhero__phones .phone--2 { --rot: -5deg; left: 51%; top: 3.3%; }
+
+/* ---------- Três passos ---------- */
+.steps3 h2 { font-size: var(--fs-lg); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 56px; }
+.steps3__grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+.s3 { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 32px; }
+.s3:first-child { padding-left: 0; }
+.s3 + .s3 { border-left: 1px solid var(--gray-200); }
+.s3__top { display: flex; align-items: center; gap: 14px; }
+.s3 .tile { --tile: 64px; --tile-r: 20px; --tile-ic: 28px; }
+.s3__n { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--gray-200); }
+.s3 h3 { font-size: 1.625rem; line-height: 1.2; }
+.s3 p { font-size: 1rem; line-height: 1.6; color: var(--gray-400); }
+.reqs { display: flex; align-items: center; gap: 14px; margin-top: 56px; padding: 20px 24px; background: var(--gray-100); border-radius: 20px; font-size: 0.9375rem; font-weight: 500; color: var(--gray-400); }
+.reqs .tile { --tile: 40px; --tile-r: 12px; --tile-ic: 20px; }
+
+/* ==========================================================================
+   Responsivo
+   ========================================================================== */
+@media (max-width: 1000px) {
+  .bhero h1 { white-space: normal; font-size: clamp(2.75rem, 11vw, 4.5rem); }
+  .bhero .container { grid-template-columns: 1fr; min-height: 0; }
+  .bhero__text { padding-bottom: 24px; }
+  .bhero__phones { width: 100%; max-width: 560px; margin: 0 auto; }
+  .bhero__mark { bottom: auto; top: 55%; }
+}
+
+@media (max-width: 800px) {
+  .steps3__grid { grid-template-columns: 1fr; }
+  .s3, .s3:first-child { padding: 28px 0; }
+  .s3 + .s3 { border-left: 0; border-top: 1px solid var(--gray-200); }
+  .steps3 h2 { margin-bottom: 24px; }
+  .reqs { margin-top: 32px; align-items: flex-start; }
+}
+
+@media (max-width: 560px) {
+  .bhero .store-btns { width: 100%; }
+  .bhero .store-btn { flex: 1 1 150px; }
+  .qr { width: 100%; }
+}

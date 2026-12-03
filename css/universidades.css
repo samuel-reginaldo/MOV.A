@@ -1,0 +1,157 @@
+/* ==========================================================================
+   MOVA — Página Universidades (W03 + W06 modal)
+   ========================================================================== */
+
+/* ---------- Hero ---------- */
+.uhero { position: relative; overflow: hidden; background: var(--navy-900); color: var(--white); }
+.uhero .container { display: grid; grid-template-columns: minmax(0, 580px) minmax(0, 1fr); align-items: center; gap: 48px; padding-block: clamp(3rem, 1rem + 6vw, 6.875rem) clamp(4rem, 2rem + 6vw, 7rem); min-height: 780px; }
+.uhero__text { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+.uhero h1 { font-size: var(--fs-xl); line-height: 0.95; letter-spacing: -0.03em; }
+.uhero .lead { max-width: 520px; color: var(--gray-200); font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); }
+.uhero__ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* Painel "MOVA Gestão" (ilustração em HTML/CSS) */
+.dash {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  width: calc(100% + 30px);
+  max-width: 700px;
+  min-height: 500px;
+  overflow: hidden;
+  background: var(--white);
+  color: var(--navy-900);
+  border-radius: 28px;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+  rotate: 3deg;
+}
+.dash__side { display: flex; flex-direction: column; gap: 10px; padding: 24px 16px; background: var(--gray-100); }
+.dash__brand { font-family: var(--font-display); font-weight: 700; font-size: 0.875rem; color: var(--purple-600); white-space: nowrap; }
+.dash__nav { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; font-size: 0.75rem; font-weight: 500; color: var(--gray-400); white-space: nowrap; }
+.dash__nav img { width: 14px; height: 14px; }
+.dash__nav--on { background: var(--white); color: var(--navy-900); font-weight: 700; }
+.dash__main { display: flex; flex-direction: column; gap: 16px; padding: 24px; min-width: 0; }
+.dash__main h2 { font-size: 1.125rem; line-height: 1.2; }
+.dash__stats { display: flex; gap: 10px; }
+.dash__stat { flex: 1; min-width: 0; padding: 12px; border-radius: 14px; background: var(--navy-900); color: var(--white); }
+.dash__stat--purple { background: var(--purple-600); }
+.dash__stat--yellow { background: var(--yellow-400); color: var(--navy-900); }
+.dash__stat strong { display: block; font-family: var(--font-display); font-size: 1.375rem; line-height: 1.2; }
+.dash__stat span { display: block; margin-top: 2px; font-size: 0.625rem; font-weight: 500; opacity: 0.85; }
+.dash__chart { padding: 14px; border: 1px solid var(--gray-200); border-radius: 14px; }
+.dash__chart h3 { font-family: var(--font-text); font-size: 0.75rem; font-weight: 700; margin-bottom: 10px; }
+.dash__bars { display: flex; align-items: stretch; gap: 14px; height: 150px; }
+.dash__bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; min-width: 0; }
+.dash__bar i { display: block; width: 100%; height: var(--h); max-height: calc(100% - 22px); border-radius: 8px; background: var(--gray-200); }
+.dash__bar--purple i { background: var(--purple-600); }
+.dash__bar--yellow i { background: var(--yellow-400); }
+.dash__bar span { font-size: 0.625rem; font-weight: 600; color: var(--gray-400); }
+.dash__notice { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 12px; background: var(--gray-100); font-size: 0.6875rem; font-weight: 600; }
+.dash__notice .tile { --tile: 30px; --tile-r: 8px; --tile-ic: 14px; }
+
+/* ---------- Benefícios ---------- */
+.benefits .container { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 100px; align-items: start; }
+.benefits h2 { margin-top: 18px; font-size: clamp(2rem, 1.2rem + 2.6vw, 3rem); line-height: 1.04; letter-spacing: -0.015em; }
+.benefit { display: flex; align-items: flex-start; gap: 32px; padding-block: 32px; border-top: 1px solid var(--gray-200); }
+.benefit__n { font-family: var(--font-display); font-weight: 700; font-size: 3rem; line-height: 1.1; color: var(--gray-200); flex: none; }
+.benefit__body { flex: 1; min-width: 0; }
+.benefit h3 { margin-bottom: 10px; font-size: clamp(1.25rem, 1rem + 0.8vw, 1.625rem); line-height: 1.2; }
+.benefit p { font-size: 1.0625rem; line-height: 1.6; color: var(--gray-400); }
+.benefit .tile { --tile: 56px; --tile-r: 16px; --tile-ic: 26px; }
+
+/* ---------- Como funciona ---------- */
+.steps h2 { font-size: var(--fs-md); line-height: 1; letter-spacing: -0.02em; margin-bottom: 64px; }
+.steps__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; }
+.step { color: var(--navy-900); display: flex; flex-direction: column; gap: 16px; padding: 32px; border-radius: 28px; background: var(--white); }
+.step:nth-child(2) { margin-top: 48px; }
+.step:nth-child(3) { margin-top: 96px; background: var(--navy-900); color: var(--white); }
+.step:nth-child(1) { background: var(--yellow-400); }
+.step__top { display: flex; align-items: center; justify-content: space-between; }
+.step__n { font-family: var(--font-display); font-weight: 700; font-size: 4rem; line-height: 1.1; color: var(--purple-600); }
+.step:nth-child(3) .step__n { color: var(--yellow-400); }
+.step__when { font-size: 0.8125rem; font-weight: 700; color: var(--gray-400); }
+.step:nth-child(3) .step__when { color: var(--gray-200); }
+.step h3 { font-size: 1.625rem; line-height: 1.2; }
+.step p { font-size: 1rem; line-height: 1.6; color: var(--gray-400); }
+.step:nth-child(3) p { color: var(--gray-200); }
+
+/* ---------- Contato ---------- */
+.contact .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); gap: 80px; align-items: start; }
+.contact__text { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.contact h2 { font-size: clamp(2rem, 1rem + 3vw, 3.25rem); line-height: 1.02; letter-spacing: -0.015em; }
+.contact__text > p:not(.eyebrow) { font-size: 1.125rem; line-height: 1.6; color: var(--gray-400); }
+.contact .check-list { margin-top: 4px; }
+
+.form { display: flex; flex-direction: column; gap: 18px; padding: 40px; background: var(--white); border-radius: var(--r-lg); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08); }
+.form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.field label { font-size: 0.8125rem; font-weight: 600; color: var(--gray-400); }
+.field input, .field select, .field textarea {
+  width: 100%;
+  min-height: 56px;
+  padding: 16px 18px;
+  border: 2px solid transparent;
+  border-radius: var(--r-sm);
+  background: var(--gray-100);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--navy-900);
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.field textarea { min-height: 110px; resize: vertical; font-weight: 400; line-height: 1.5; }
+.field select {
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("../assets/icons/chevron-down.svg");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 18px;
+  cursor: pointer;
+}
+.field input::placeholder, .field textarea::placeholder { color: var(--gray-400); opacity: 0.8; font-weight: 400; }
+.field input:hover, .field select:hover, .field textarea:hover { background-color: #efeff6; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--purple-600); background-color: var(--white); }
+.field--error input, .field--error select, .field--error textarea { border-color: #d92d20; background-color: #fff5f4; }
+.field__error { min-height: 0; font-size: 0.8125rem; font-weight: 500; color: #b42318; }
+.field__error:empty { display: none; }
+.form__note { font-size: 0.8125rem; color: var(--gray-400); text-align: center; }
+
+/* ==========================================================================
+   Responsivo
+   ========================================================================== */
+@media (max-width: 1280px) {
+  .uhero .container { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+}
+
+@media (max-width: 1000px) {
+  .uhero .container { grid-template-columns: 1fr; min-height: 0; }
+  .dash { width: 100%; max-width: 640px; justify-self: center; }
+}
+
+@media (max-width: 1100px) {
+  .benefits .container { grid-template-columns: 1fr; gap: 40px; }
+  .contact .container { grid-template-columns: 1fr; gap: 48px; }
+  .form { max-width: 640px; }
+}
+
+@media (max-width: 900px) {
+  .steps__grid { grid-template-columns: 1fr; }
+  .step:nth-child(n) { margin-top: 0; }
+  .steps h2 { margin-bottom: 40px; }
+}
+
+@media (max-width: 720px) {
+  .uhero__ctas .btn { width: 100%; }
+  .dash { grid-template-columns: 1fr; min-height: 0; rotate: 2deg; border-radius: 22px; }
+  .dash__side { display: none; }
+  .dash__main { padding: 18px; gap: 12px; }
+  .dash__bars { gap: 8px; height: 130px; }
+  .dash__stat { padding: 10px; }
+  .dash__stat strong { font-size: 1.125rem; }
+  .benefit { gap: 16px; flex-wrap: wrap; padding-block: 24px; }
+  .benefit__n { font-size: 2.25rem; }
+  .benefit .tile { --tile: 44px; --tile-r: 14px; --tile-ic: 22px; }
+  .benefit__body { flex: 1 1 calc(100% - 100px); }
+  .form { padding: 24px 20px; gap: 16px; border-radius: 24px; }
+  .form__row { grid-template-columns: 1fr; gap: 16px; }
+  .step { padding: 28px; }
+}
